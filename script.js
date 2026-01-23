@@ -11,24 +11,26 @@ const Images = [
   "img/img10.jpg"
 ];
 
-let currQuotes = 0;
+let currImg = 0;
 const img = document.getElementById("images");
 
-function nextQuotes() {
-  if (currQuotes < Images.length - 1) {
-    currQuotes++;
+function nextImg() {
+  if (currImg < Images.length - 1) {
+    currImg++;
   } else {
-    currQuotes = 0;
+    currImg = 0;
   }
   
-  img.src = Images[currQuotes];
+  img.src = Images[currImg];
 }
 
-function prevQuotes() {
-  if (currQuotes > 0) {
-    currQuotes--;
+setInterval(nextImg, 3000);
+
+function prevImg() {
+  if (currImg > 0) {
+    currImg--;
   } else {
-    currQuotes = Images.length - 1;
+    currImg = Images.length - 1;
   }
-  img.src = Images[currQuotes];
+  img.src = Images[currImg];
 }
